@@ -1,8 +1,9 @@
 "use strict";
-function destinations(org, slot) {
+function destinations(org, slot, course="alg") {
+  if (!["alg","db"].includes(course)) return [];
   if (!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(org) ||
       org.includes("--") || !/^[a-z0-9]{6,12}$/.test(slot)) return [];
-  const root = "https://github.com/" + org + "/alg-" + slot;
+  const root = "https://github.com/" + org + "/" + course + "-" + slot;
   return [["Open workspace",root],["Compare hw/01 with main",root+"/compare/main...hw/01?expand=1"],
     ["Review pull requests",root+"/pulls"],["Open private results",root+"-results"]];
 }
@@ -12,18 +13,29 @@ else {
   const org = byId("org"), slot = byId("slot");
   org.value = organization;
   org.readOnly = Boolean(organization);
-  byId("notice").textContent = organization ? "Use the code from your instructor." :
-    "Preview mode. Enter an organization and code to build GitHub links. Repositories must already exist.";
-  function update() {
-    const links = destinations(org.value.trim(), slot.value.trim());
-    byId("status").textContent = links.length ? "Opens on github.com ↗" :
-      "Use an organization name and 6–12 lowercase letters or digits for the code.";
-    byId("links").replaceChildren(...links.map(([label,url])=>{
-      const a = document.createElement("a");
-      a.href = url; a.textContent = label + " ↗"; a.target = "_blank"; a.rel = "noopener noreferrer";
-      return a;
-    }));
+  const picker=byId("course");
+  function link(label,url) {
+    const a=document.createElement("a");
+    a.href=url; a.textContent=label+" ↗"; a.target="_blank"; a.rel="noopener noreferrer";
+    return a;
   }
-  org.oninput = slot.oninput = update;
-  update();
+  function update() {
+    const links=destinations(org.value.trim(),slot.value.trim(),picker.value);
+    byId("status").textContent=links.length ? "Opens on github.com ↗" :
+      "Enter the 6–12 lowercase letters or digits from your invitation.";
+    byId("links").replaceChildren(...links.map(pair=>link(...pair)));
+  }
+  function changeCourse(){
+    const course=courses[picker.value];
+    for(const key of ["title","intro","task","tests"]) byId(key).textContent=course[key];
+    slot.value="";
+    byId("notice").textContent=hubsReady ? "Open the course on GitHub or enter your individual workspace code." :
+      "Pilot preview. Workspace links require a private repository and an accepted invitation.";
+    byId("hub").replaceChildren();
+    if(hubsReady) byId("hub").append(link("Open course on GitHub","https://github.com/"+organization+"/course-"+course.slug));
+    update();
+  }
+  picker.onchange=changeCourse;
+  slot.oninput=update;
+  changeCourse();
 }

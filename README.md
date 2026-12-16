@@ -1,10 +1,39 @@
+# Veles | Phase 0.1
+
+Open docs/index.html and switch between Algorithms and Databases. Sign in on GitHub opens github.com in a separate tab. Return to Veles to follow a workspace link. Already signed in? Open the workspace directly. GitHub checks the current account and any organization access requirements. Pages always shows a public view. It never requests credentials, stores tokens or determines the current visitor's identity.
+
+## Configure course access
+
+Use a dedicated private organization repository for shared material in each course. Create course-algorithms and course-databases under veles-lms. Keep organization base permissions at None. Set the following standard repository roles independently on each hub, using teams or direct access.
+
+| Course role | GitHub hub role | Additional grants to provision separately |
+|---|---|---|
+| Admin | Admin | Manage the course repositories explicitly |
+| Teacher | Write or Maintain | Write to staff, assigned workspaces and released results |
+| Non-editing teacher | Triage | Read on assigned workspaces for feedback. No staff ledger or result edits |
+| Student | Read | Write to own workspace and read own results |
+| Visitor | No access | Public lessons only |
+
+Example: give Alex Read on course-algorithms and Write on course-databases. Check both using Alex's GitHub account. Organization owners are administrators everywhere, so use a non-owner for the test. Review inherited team permissions. Triage can manage some issues and pull requests but cannot push course files. Treat this as a course moderator who can comment, without grade editing for this pilot. To delegate grading later, use a separate restricted grading repository.
+
+Everyone enrolled can see shared course content and may see other participants. Keep all personal records out of the hubs. Use alg-CODE or db-CODE for individual work and append -results for released grades. Use alg-staff or db-staff for restricted records. Configure each repository separately. Hub access never automatically provisions or revokes related grants. Disable Actions on the private pilot repositories. Test removal across all repositories. Only then enable hubsReady in docs/course.js to display both hub links.
+
+## What is verified
+
+Run node --test tests/*.mjs with Node 24. Tests use simulated GitHub replies and a simulated page. auth/roles.js is a reference resolver for a future authenticated client, outside the published docs folder. It reads /user then checks the exact role_name for that account in each private course hub. Unverified access displays at most visitor capabilities. No role from this code grants GitHub privileges. No live enrollment or access tests have been performed. The older audit/check.mjs covers only the original Algorithms pilot matrix. It does not cover hubs, Databases or non-editing teacher grants. Review these manually.
+
+- [Repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization)
+- [Effective repository permissions](https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user)
+
+---
+
 # Veles | Phase 0
 
 **Decision** — Host public lessons and navigation on GitHub Pages. Keep every authenticated operation on github.com. No external service, proxy, database, OAuth callback, shared token or login form. This is a working navigation prototype and an access audit, with manual provisioning. There is no live deployment included.
 
 ## Try it locally
 
-Open docs/index.html. Enter ExampleSchool and k7p4b2 to preview the destinations. These are fictitious names. Inspect the links without following them until you have a pilot organization. The page never looks up an account or verifies a code. It does not create repositories. No installation is needed for students.
+Open docs/index.html. Choose Algorithms and enter k7p4b2 to preview the destinations. This is a fictional workspace code. Inspect the links without following them until you have a pilot organization. The page never looks up an account or verifies a code. It does not create repositories. No installation is needed for students.
 
 ## Trust boundaries
 
@@ -30,7 +59,7 @@ All but the portal must be private, standalone repositories. One class of N stud
 Use synthetic work only until the live checks pass. Use one teacher who is the organization owner and two distinct test students. If the owner teaches, omit them from the teachers array. Add any separate instructors as teachers.
 
 1. Choose a dedicated organization. Set organization base permissions to **None**. Restrict repository creation and invitations to owners where available. Review teams, inherited grants, installed apps, deploy keys, pending invitations and private forking. Disable private forking. Do not mix unrelated owners or broad staff teams into this organization.
-2. Create public Veles. Commit this directory's contents at its root. Set organization in docs/course.js to the organization's public slug. In Settings → Pages publish main, /docs. Review all source files before publishing. Keep the real roster entirely outside this checkout, including its Git history.
+2. Create public Veles. Commit this directory's contents at its root. Check the organization in docs/course.js (currently veles-lms). In Settings → Pages publish main, /docs. Review all source files before publishing. Keep the real roster entirely outside this checkout, including its Git history.
 3. Create alg-staff and one pair of repositories for each student using a distinct 6–12 character lowercase alphanumeric code. Initialize main with a README. Disable Actions on the private repositories, remove inherited secrets and do not enable Pages. Do not give the student admin access. Assign the matrix roles and confirm acceptance. Use the private invitations to convey the repository name containing the code.
 4. Put the roster in alg-staff. Map stable numeric account IDs to codes after confirming identity with the instructor. Add teachers only to courses they teach. Prefer direct grants for the pilot. A student can change main, close or merge a PR, or revise a branch in their workspace. None of these events awards credit.
 5. Review the exact PR revision on github.com. For the pilot the teacher manually records the accepted revision and time. No automatic deadline enforcement is claimed. Keep teacher notes in alg-staff. Publish only the individual release in the corresponding results repository. Keep every file and historical revision there suitable for that student. Never reuse a workspace or results repo for a different student.
