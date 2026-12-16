@@ -46,17 +46,44 @@ test('course-specific workspace links and invalid course rejection',()=>{
  assert.equal(links('veles-lms','abc123','db')[0][1],'https://github.com/veles-lms/db-abc123');
  assert.deepEqual(links('veles-lms','abc123','../staff'),[]);
 });
-test('switching course clears workspace and replaces assignment',()=>{
+function dashboard(hash=''){
  const read=file=>fs.readFileSync(new URL('../docs/'+file,import.meta.url),'utf8');
- const els={};
+ const els={}, events={};
  for(const [,id] of read('index.html').matchAll(/id="([^"]+)"/g))
-   els[id]={value:id==='course'?'alg':'',replaceChildren(...items){this.items=items}};
+   els[id]={value:'',items:[],focus(){},setAttribute(k,v){this[k]=v},append(...a){this.items.push(...a)},replaceChildren(...a){this.items=a}};
  const document={getElementById:key=>els[key],createElement:()=>({})};
- vm.runInNewContext(read('course.js')+'\n'+read('desk.js'),{document});
+ const location={hash};
+ const window={addEventListener(k,f){events[k]=f},scrollTo(){}};
+ vm.runInNewContext(read('course.js')+'\n'+read('desk.js'),{document,window,location});
+ return {els,location,go(hash){location.hash=hash;events.hashchange()}};
+}
+test('dashboard routes each private hub to the correct organization',()=>{
+ const {els,go}=dashboard();
+ assert.equal(els.lesson.hidden,true);
+ for(const [id,slug] of [['algActions','algorithms'],['dbActions','databases']]){
+  const [repo,task]=els[id].items;
+  assert.equal(repo.href,'https://github.com/veles-lms/course-'+slug);
+  assert.equal(repo.rel,'noopener noreferrer');
+  go(task.href);
+  assert.equal(els.hub.items[0].href,repo.href);
+ }
+});
+test('switching course clears workspace and replaces assignment',()=>{
+ const {els,location,go}=dashboard('#assignment/algorithms');
  els.slot.value='abc123';els.slot.oninput();
  assert.equal(els.links.items.length,4);
- els.course.value='db';els.course.onchange();
+ els.course.value='db';els.course.onchange();go(location.hash);
  assert.equal(els.slot.value,'');
  assert.equal(els.links.items.length,0);
  assert.equal(els.title.textContent,'Joining tables');
+});
+test('assignment list, deep links and invalid routes',()=>{
+ const {els,go}=dashboard('#assignments');
+ assert.equal(els.taskList.hidden,false);
+ assert.equal(els.taskList.items.length,2);
+ go(els.taskList.items[0].href);
+ assert.equal(els.title.textContent,'Binary search');
+ go('#assignment/unknown');
+ assert.equal(els.catalog.hidden,false);
+ assert.equal(els.dashboard.hidden,false);
 });
