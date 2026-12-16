@@ -1,6 +1,6 @@
-# Veles | Phase 0.1
+# Veles | Phase 0.2
 
-Open docs/index.html and switch between Algorithms and Databases. Sign in on GitHub opens github.com in a separate tab. Return to Veles to follow a workspace link. Already signed in? Open the workspace directly. GitHub checks the current account and any organization access requirements. Pages always shows a public view. It never requests credentials, stores tokens or determines the current visitor's identity.
+Open docs/index.html. Each course card links to private GitHub materials and a public assignment. The Assignments tab lists all tasks. Individual workspaces are optional and require additional provisioning. Sign in on GitHub opens github.com in a separate tab. Return to Veles to follow a workspace link. Already signed in? Open the workspace directly. GitHub checks the current account and any organization access requirements. Pages always shows a public view. It never requests credentials, stores tokens or determines the current visitor's identity.
 
 ## Configure course access
 
@@ -16,11 +16,11 @@ Use a dedicated private organization repository for shared material in each cour
 
 Example: give Alex Read on course-algorithms and Write on course-databases. Check both using Alex's GitHub account. Organization owners are administrators everywhere, so use a non-owner for the test. Review inherited team permissions. Triage can manage some issues and pull requests but cannot push course files. Treat this as a course moderator who can comment, without grade editing for this pilot. To delegate grading later, use a separate restricted grading repository.
 
-Everyone enrolled can see shared course content and may see other participants. Keep all personal records out of the hubs. Use alg-CODE or db-CODE for individual work and append -results for released grades. Use alg-staff or db-staff for restricted records. Configure each repository separately. Hub access never automatically provisions or revokes related grants. Disable Actions on the private pilot repositories. Test removal across all repositories. Only then enable hubsReady in docs/course.js to display both hub links.
+Everyone enrolled can see shared course content and may see other participants. Keep all personal records out of the hubs. Use alg-CODE or db-CODE for individual work and append -results for released grades. Use alg-staff or db-staff for restricted records. Configure each repository separately. Hub access never automatically provisions or revokes related grants. Disable Actions on the private pilot repositories. Test removal across all repositories. The two Veles hubs are linked in docs/course.js. For a new installation set hubsReady to false until your hubs are ready.
 
 ## What is verified
 
-Run node --test tests/*.mjs with Node 24. Tests use simulated GitHub replies and a simulated page. auth/roles.js is a reference resolver for a future authenticated client, outside the published docs folder. It reads /user then checks the exact role_name for that account in each private course hub. Unverified access displays at most visitor capabilities. No role from this code grants GitHub privileges. No live enrollment or access tests have been performed. The older audit/check.mjs covers only the original Algorithms pilot matrix. It does not cover hubs, Databases or non-editing teacher grants. Review these manually.
+Run node --test tests/*.mjs with Node 24. Tests use simulated GitHub replies and a simulated page. auth/roles.js is a reference resolver for a future authenticated client, outside the published docs folder. It reads /user then checks the exact role_name for that account in each private course hub. Unverified access displays at most visitor capabilities. No role from this code grants GitHub privileges. The pilot owner confirmed one outside collaborator has Read in Algorithms and Write in Databases. Student-side actions have not been independently tested. The older audit/check.mjs covers only the original Algorithms pilot matrix. It does not cover hubs, Databases or non-editing teacher grants. Review these manually.
 
 - [Repository roles](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization)
 - [Effective repository permissions](https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user)
