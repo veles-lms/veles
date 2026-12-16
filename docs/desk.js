@@ -9,33 +9,67 @@ function destinations(org, slot, course="alg") {
 }
 if (typeof module !== "undefined") module.exports = destinations;
 else {
-  const byId = id => document.getElementById(id);
-  const org = byId("org"), slot = byId("slot");
-  org.value = organization;
-  org.readOnly = Boolean(organization);
-  const picker=byId("course");
-  function link(label,url) {
+  const ui=id=>document.getElementById(id);
+  const picker=ui("course"), slot=ui("slot");
+  const url=course=>"https://github.com/"+organization+"/course-"+course.slug;
+  function link(label,href,kind="primary"){
     const a=document.createElement("a");
-    a.href=url; a.textContent=label+" ↗"; a.target="_blank"; a.rel="noopener noreferrer";
+    a.className=kind;
+    a.href=href;
+    a.textContent=label;
+    if(href.startsWith("https://")){
+      a.target="_blank";
+      a.rel="noopener noreferrer";
+    }
     return a;
   }
-  function update() {
-    const links=destinations(org.value.trim(),slot.value.trim(),picker.value);
-    byId("status").textContent=links.length ? "Opens on github.com ↗" :
-      "Enter the 6–12 lowercase letters or digits from your invitation.";
-    byId("links").replaceChildren(...links.map(pair=>link(...pair)));
+  function materials(course){
+    return link("Open on GitHub ↗",url(course));
   }
-  function changeCourse(){
-    const course=courses[picker.value];
-    for(const key of ["title","intro","task","tests"]) byId(key).textContent=course[key];
+  for(const [key,course] of Object.entries(courses)){
+    const path="#assignment/"+course.slug;
+    const actions=ui(key+"Actions");
+    if(hubsReady) actions.append(materials(course));
+    actions.append(link("01   /   "+course.title+"   →",path,"assignment"));
+    ui("taskList").append(link(course.name+"   /   01      "+course.title+"   →",path,"row"));
+  }
+  function update(){
+    const links=destinations(organization,slot.value.trim(),picker.value);
+    ui("status").textContent=links.length ? "Opens on github.com ↗" :
+      "Use 6–12 lowercase letters or digits.";
+    ui("links").replaceChildren(...links.map(([label,href])=>link(label+" ↗",href)));
+  }
+  function render(focus){
+    const hash=location.hash;
+    const key=Object.keys(courses).find(k=>hash==="#assignment/"+courses[k].slug);
+    const tasks=hash==="#assignments";
+    const assignment=tasks || !!key;
+    ui("coursesTab").setAttribute("aria-current",assignment?"false":"page");
+    ui("tasksTab").setAttribute("aria-current",assignment?"page":"false");
+    ui("dashboard").hidden=!!key;
+    ui("lesson").hidden=!key;
+    ui("catalog").hidden=tasks;
+    ui("taskList").hidden=!tasks;
     slot.value="";
-    byId("notice").textContent=hubsReady ? "Open the course on GitHub or enter your individual workspace code." :
-      "Pilot preview. Workspace links require a private repository and an accepted invitation.";
-    byId("hub").replaceChildren();
-    if(hubsReady) byId("hub").append(link("Open course on GitHub","https://github.com/"+organization+"/course-"+course.slug));
-    update();
+    ui("links").replaceChildren();
+    if(key){
+      picker.value=key;
+      const course=courses[key];
+      for(const field of ["title","intro","task","tests"]) ui(field).textContent=course[field];
+      ui("hub").replaceChildren(...(hubsReady?[materials(course)]:[]));
+      update();
+    }else{
+      ui("heading").textContent=tasks?"Assignments":"Courses";
+      ui("summary").textContent=tasks?"Select a task to see its instructions, assessment criteria and workspace links.":
+        "Browse assignments here or open private course materials on GitHub.";
+    }
+    const heading=ui(key?"title":"heading");
+    document.title=heading.textContent+" · Veles";
+    if(focus){heading.focus({preventScroll:true});window.scrollTo(0,0)}
   }
-  picker.onchange=changeCourse;
+  picker.onchange=()=>{location.hash="#assignment/"+courses[picker.value].slug};
   slot.oninput=update;
-  changeCourse();
+  window.addEventListener("hashchange",()=>render(true));
+  window.addEventListener("pageshow",()=>render(false));
+  render(false);
 }

@@ -3,22 +3,52 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Veles · Course desk</title><link rel="stylesheet" href="style.css">
+<title>Veles · Course dashboard</title>
+<link rel="stylesheet" href="style.css">
 <script defer src="course.js"></script><script defer src="desk.js"></script></head>
-<body><header><strong><span>◈</span> Veles</strong><a class="account" href="https://github.com/login" target="_blank" rel="noopener noreferrer">Sign in on GitHub ↗</a></header>
-<main><div class="picker"><label for="course">Course</label> <select id="course"><option value="alg">Algorithms</option><option value="db">Databases</option></select><small>Public preview</small></div>
-<h1 id="title">Binary search</h1>
-<p class="intro" id="intro">Find a number in a sorted list by halving the search space at each step.</p>
-<div class="grid"><article><h2>Assignment 01</h2>
-<p id="task">Write a function that returns the index of a target, or −1 if it is absent. For duplicates, return any matching index.</p>
-<ol><li>Open your private workspace and create the branch <code>hw/01</code> from <code>main</code>.</li>
-<li id="tests">Add your solution and tests for an empty list, a missing value and duplicates.</li>
-<li>Open a pull request into <code>main</code>. Leave it open for review. Each new commit is a revision.</li></ol>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#courses" aria-label="Veles home"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path fill="#146453" d="M0 5h8l10 18L28 5h8L18 36z"/><path fill="#86ad45" d="M12 5l6-5 6 5-6 10z"/></svg>Veles</a>
+<nav aria-label="Dashboard"><a id="coursesTab" href="#courses">Courses</a><a id="tasksTab" href="#assignments">Assignments</a></nav>
+<a class="account" href="https://github.com/login" target="_blank" rel="noopener noreferrer">Sign in on GitHub ↗</a>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to view courses and assignments.</noscript>
+<div id="dashboard">
+<p class="eyebrow">Veles LMS &nbsp; / &nbsp; Dashboard</p>
+<h1 id="heading" tabindex="-1">Courses</h1>
+<p id="summary" class="intro">Browse assignments here or open private course materials on GitHub.</p>
+<div id="catalog" class="cards">
+<article class="card" id="algCard">
+<div class="art green"><span>CS &nbsp; / &nbsp; 01</span>
+<svg viewBox="0 0 340 156" aria-hidden="true">
+<g fill="none" stroke="#a9dbc1" stroke-width="2"><path d="M165 22L83 76 37 130M83 76l47 54M165 22l83 54-47 54M248 76l47 54"/><circle cx="165" cy="22" r="20" fill="#144f46"/><circle cx="248" cy="76" r="16" fill="#144f46"/><circle cx="201" cy="130" r="12" fill="#144f46"/><circle cx="295" cy="130" r="12" fill="#144f46"/><circle cx="130" cy="130" r="12" fill="#144f46"/></g>
+<path d="M165 22L83 76 37 130" fill="none" stroke="#d7f694" stroke-width="4"/><g fill="#d7f694"><circle cx="165" cy="22" r="16"/><circle cx="83" cy="76" r="16"/><circle cx="37" cy="130" r="12"/></g><circle cx="37" cy="130" r="21" fill="none" stroke="#d7f694" stroke-dasharray="3 4"/></svg></div>
+<div class="body"><h2>Algorithms</h2><p>Search strategies, efficiency and problem solving.</p><div id="algActions"></div></div></article>
+<article class="card" id="dbCard">
+<div class="art sand"><span>CS &nbsp; / &nbsp; 02</span>
+<svg viewBox="0 0 340 156" aria-hidden="true"><g fill="none" stroke="#77381f" stroke-width="2">
+<path stroke-dasharray="5 5" d="M15 85H310M180 3v150"/>
+<g fill="#f3a570"><path d="M100 101v24a80 23 0 0 0 160 0v-24"/><ellipse cx="180" cy="101" rx="80" ry="23" fill="#ffdfae"/><path d="M100 64v24a80 23 0 0 0 160 0V64"/><ellipse cx="180" cy="64" rx="80" ry="23" fill="#ffdfae"/><path d="M100 27v24a80 23 0 0 0 160 0V27"/><ellipse cx="180" cy="27" rx="80" ry="23" fill="#fff1d2"/></g>
+<path d="M102 39H56v46M260 118h44V85"/><g fill="#77381f"><circle cx="56" cy="85" r="5"/><circle cx="304" cy="85" r="5"/><circle cx="134" cy="53" r="3"/><circle cx="134" cy="90" r="3"/><circle cx="134" cy="127" r="3"/></g></g></svg></div>
+<div class="body"><h2>Databases</h2><p>Relational data, SQL queries and table joins.</p><div id="dbActions"></div></div></article>
+</div>
+<div id="taskList" hidden></div>
+</div>
+<div id="lesson" hidden>
+<div class="picker"><a href="#assignments">← Assignments</a><label for="course">Course</label>
+<select id="course"><option value="alg">Algorithms</option><option value="db">Databases</option></select></div>
+<h1 id="title" tabindex="-1"></h1><p class="intro" id="intro"></p>
+<div class="grid"><article class="body"><h2>Assignment 01</h2>
+<p id="task"></p>
+<ol><li>Open your individual workspace and create the branch <code>hw/01</code> from <code>main</code>.</li>
+<li id="tests"></li><li>Open a pull request into <code>main</code>. Leave it open for review. Each new commit is a revision.</li></ol>
 <hr><h3>Assessment</h3><p>Correctness 60% · Tests 25% · Explanation 15%</p></article>
-<section><h2>Your workspace</h2>
-<p id="notice"></p><nav id="hub"></nav>
-<label for="org">GitHub organization</label><input id="org" autocomplete="off" spellcheck="false" placeholder="ExampleSchool">
-<label for="slot">Workspace code</label><input id="slot" maxlength="12" autocomplete="off" spellcheck="false" placeholder="k7p4b2">
-<p id="status" role="status"></p><nav id="links"></nav>
-<p class="fine">Use your invited GitHub account. GitHub checks access separately for each course. This page cannot see your account or role.</p></section></div>
-<footer>Veles &nbsp; / &nbsp; Phase 0.1 &nbsp; · &nbsp; Public lesson, private assessment</footer></main></body></html>
+<section class="body"><h2>Course materials</h2><nav id="hub"></nav>
+<hr><h3>Individual workspace</h3>
+<p id="notice">Only use this if your teacher has invited you to a separate homework repository.</p>
+<label for="slot">Workspace code</label><input id="slot" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Enter your code">
+<p id="status" role="status"></p><nav id="links"></nav></section></div></div>
+<details><summary>Having trouble opening a course?</summary><p>Sign in on GitHub with your invited account and accept the invitation for that course. A private repository may show a 404 if you lack access. Contact your teacher if you need an invitation.</p></details>
+<footer>Veles &nbsp; / &nbsp; Public dashboard &nbsp; · &nbsp; GitHub checks access separately for each course.</footer>
+</main></body></html>
