@@ -4,6 +4,12 @@ function destinations(org, slot, course="alg") {
   if (!/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(org) ||
       org.includes("--") || !/^[a-z0-9]{6,12}$/.test(slot)) return [];
   const root = "https://github.com/" + org + "/" + course + "-" + slot;
+  if (course==="alg" && org==="veles-lms") return [
+    ["1. Upload files to hw/01",root+"/upload/hw/01/"],
+    ["2. Submit for review",root+"/compare/main...hw/01?expand=1"],
+    ["Review submissions & feedback",root+"/pulls"],
+    ["View workspace",root]
+  ];
   return [["Open workspace",root],["Compare hw/01 with main",root+"/compare/main...hw/01?expand=1"],
     ["Review pull requests",root+"/pulls"],["Open private results",root+"-results"]];
 }
@@ -35,7 +41,7 @@ else {
   }
   function update(){
     const links=destinations(organization,slot.value.trim(),picker.value);
-    ui("status").textContent=links.length ? "Opens on github.com ↗" :
+    ui("status").textContent=links.length ? (picker.value==="alg" ? "GitHub opens in a new tab. Uploading alone does not submit your work." : "Opens on github.com ↗") :
       "Use 6–12 lowercase letters or digits.";
     ui("links").replaceChildren(...links.map(([label,href])=>link(label+" ↗",href)));
   }
@@ -56,6 +62,9 @@ else {
       picker.value=key;
       const course=courses[key];
       for(const field of ["title","intro","task","tests"]) ui(field).textContent=course[field];
+      ui("algGuide").hidden=key!=="alg";
+      ui("dbGuide").hidden=key==="alg";
+      ui("notice").textContent=key==="alg" ? "Accept the separate workspace invitation, then enter the code after alg- in its repository name. Your teacher uses the same code to review." : "Use this only if invited to a separate homework repository.";
       ui("hub").replaceChildren(...(hubsReady?[materials(course)]:[]));
       update();
     }else{
