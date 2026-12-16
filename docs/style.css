@@ -7,3 +7,6 @@ section{background:#123d36;color:#fff}h2{font:normal 30px Georgia;margin:0}h3{ma
 label,small{font-size:14px;font-weight:600}input,a{display:block;width:100%;padding:10px 12px;border:0;border-radius:7px;font:inherit;margin:5px 0 12px}
 a{background:#c9f49b;color:#153a30;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}input:read-only{background:#dae4df}
 .fine,#status,footer{font-size:14px;color:#c4dad3}footer{color:#546e67;margin:30px 0} @media(max-width:740px){.grid{grid-template-columns:1fr}}
+.account{width:auto;margin:0;font-size:14px}.picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:34px 0 16px}
+.picker small{color:#546e67;font-weight:400}select{font:inherit;background:white;padding:7px 12px;border:1px solid #bbcfc8;border-radius:6px;color:inherit}
+@media(max-width:400px){.account{font-size:12px;padding:8px}strong{font-size:23px}}
