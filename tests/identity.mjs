@@ -87,3 +87,13 @@ test('assignment list, deep links and invalid routes',()=>{
  assert.equal(els.catalog.hidden,false);
  assert.equal(els.dashboard.hidden,false);
 });
+test('Algorithms submission and review target the student branch',()=>{
+ const {els}=dashboard('#assignment/algorithms');
+ assert.equal(els.algGuide.hidden,false);
+ for(const value of ['','../bad','https://bad','ABC123','s t u']){
+  els.slot.value=value;els.slot.oninput();assert.equal(els.links.items.length,0);
+ }
+ els.slot.value='xyz321';els.slot.oninput();
+ const root='https://github.com/veles-lms/alg-xyz321';
+ assert.deepEqual(els.links.items.map(a=>a.href),[root+'/upload/hw/01/',root+'/compare/main...hw/01?expand=1',root+'/pulls',root]);
+});
